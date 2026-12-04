@@ -374,6 +374,52 @@ const LAS_VEGAS_RACE_2027_RESULTS = [
   { driverId: 'drv-7', grid: 15, stops: 2, bestLap: '1:36.412', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' }
 ];
 
+const SPAIN_SPRINT_2027_RESULTS = [
+  { driverId: 'drv-23', grid: 1, stops: 0, bestLap: '1:14.724', totalTime: '13:55.105', penaltySeconds: 0, penaltyLabel: '🏆 Победа в спринте с поула (Ferrari)!', status: 'FINISHED' },
+  { driverId: 'drv-17', grid: 4, stops: 0, bestLap: '1:14.431', totalTime: '+1.838', penaltySeconds: 0, penaltyLabel: '🥈 Подиум спринта для Williams Racing (+1.838с)', status: 'FINISHED' },
+  { driverId: 'drv-6', grid: 2, stops: 0, bestLap: '1:14.166', totalTime: '+2.733', penaltySeconds: 0, penaltyLabel: '🥉 Двойной подиум Williams в спринте (P3)', status: 'FINISHED' },
+  { driverId: 'drv-11', grid: 3, stops: 0, bestLap: '1:14.770', totalTime: '+8.056', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-20', grid: 6, stops: 0, bestLap: '1:15.187', totalTime: '+8.416', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-22', grid: 5, stops: 0, bestLap: '1:15.634', totalTime: '+11.326', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-1', grid: 15, stops: 0, bestLap: '1:15.149', totalTime: '+13.141', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P15 → P7 (+8 позиций, Aston Martin)', status: 'FINISHED' },
+  { driverId: 'drv-19', grid: 8, stops: 0, bestLap: '1:15.783', totalTime: '+14.732', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-21', grid: 9, stops: 0, bestLap: '1:15.877', totalTime: '+17.416', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-9', grid: 7, stops: 0, bestLap: '1:15.943', totalTime: '+17.963', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-18', grid: 12, stops: 0, bestLap: '1:15.758', totalTime: '+18.287', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-16', grid: 14, stops: 0, bestLap: '1:15.773', totalTime: '+19.515', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-26', grid: 16, stops: 0, bestLap: '1:15.780', totalTime: '+21.917', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-15', grid: 13, stops: 0, bestLap: '1:16.037', totalTime: '+22.706', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-13', grid: 19, stops: 0, bestLap: '1:16.278', totalTime: '+25.625', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-8', grid: 17, stops: 0, bestLap: '1:16.191', totalTime: '+26.021', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-12', grid: 18, stops: 0, bestLap: '1:16.905', totalTime: '+26.394', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-5', grid: 20, stops: 0, bestLap: '1:16.787', totalTime: '+28.361', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-25', grid: 10, stops: 0, bestLap: '1:16.966', totalTime: '+30.283', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-7', grid: 11, stops: 0, bestLap: '1:16.546', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' }
+];
+
+const SPAIN_RACE_2027_RESULTS = [
+  { driverId: 'drv-23', grid: 1, stops: 1, bestLap: '1:15.265', totalTime: '42:43.890', penaltySeconds: 0, penaltyLabel: '🏆 Большой шлем в Барселоне: Поул + Победа + FL (1:15.265)!', status: 'FINISHED' },
+  { driverId: 'drv-17', grid: 2, stops: 1, bestLap: '1:15.495', totalTime: '+16.508', penaltySeconds: 0, penaltyLabel: '🥈 Подиум Williams Racing (P2)', status: 'FINISHED' },
+  { driverId: 'drv-20', grid: 5, stops: 1, bestLap: '1:15.823', totalTime: '+17.646', penaltySeconds: 0, penaltyLabel: '🥉 Сенсационный подиум Alfa Romeo KICK (P3)!', status: 'FINISHED' },
+  { driverId: 'drv-11', grid: 4, stops: 1, bestLap: '1:15.849', totalTime: '+29.169', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-6', grid: 3, stops: 1, bestLap: '1:15.356', totalTime: '+29.755', penaltySeconds: 0, penaltyLabel: 'Топ-5 для Williams Racing', status: 'FINISHED' },
+  { driverId: 'drv-19', grid: 8, stops: 1, bestLap: '1:16.423', totalTime: '+30.093', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-22', grid: 6, stops: 1, bestLap: '1:16.095', totalTime: '+30.548', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-21', grid: 9, stops: 1, bestLap: '1:16.519', totalTime: '+33.780', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-25', grid: 19, stops: 1, bestLap: '1:16.218', totalTime: '+35.374', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P19 → P9 (+10 позиций, Mercedes)', status: 'FINISHED' },
+  { driverId: 'drv-9', grid: 10, stops: 1, bestLap: '1:16.518', totalTime: '+36.080', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-26', grid: 13, stops: 1, bestLap: '1:16.520', totalTime: '+36.570', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-12', grid: 17, stops: 1, bestLap: '1:16.721', totalTime: '+44.474', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-7', grid: 20, stops: 1, bestLap: '1:16.539', totalTime: '+45.143', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-15', grid: 14, stops: 1, bestLap: '1:16.683', totalTime: '+45.495', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-16', grid: 12, stops: 1, bestLap: '1:16.704', totalTime: '+46.123', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-13', grid: 15, stops: 1, bestLap: '1:16.589', totalTime: '+46.358', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-5', grid: 18, stops: 1, bestLap: '1:16.814', totalTime: '+46.975', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-1', grid: 7, stops: 1, bestLap: '1:15.400', totalTime: '+48.593', penaltySeconds: 0, penaltyLabel: 'Старт P7 → P18', status: 'FINISHED' },
+  { driverId: 'drv-8', grid: 16, stops: 1, bestLap: '1:16.649', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' },
+  { driverId: 'drv-18', grid: 11, stops: 0, bestLap: '1:17.245', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' }
+];
+
 // Official 2027-1 Season Races based on FIA CALENDAR 2027-1 (23 Rounds + Sprint weekends)
 export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
   const baseFields = {
@@ -401,14 +447,15 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
     const isRound5 = cal.round === 5;
     const isRound6 = cal.round === 6;
     const isRound7 = cal.round === 7;
+    const isRound9 = cal.round === 9;
     events.push({
       ...baseFields,
       id: `2027-race-${cal.round}-sprint`,
       title: `${cal.name} Sprint`,
       subtitle: `${cal.circuit.toUpperCase()} - ROUND ${cal.round} (SPRINT)`,
-      status: isRound1 || isRound5 || isRound6 || isRound7 ? 'completed' : 'upcoming',
+      status: isRound1 || isRound5 || isRound6 || isRound7 || isRound9 ? 'completed' : 'upcoming',
       isSprint: true,
-      driverOfTheDayId: isRound1 ? 'drv-6' : isRound5 ? 'drv-1' : isRound6 ? 'drv-23' : isRound7 ? 'drv-6' : '',
+      driverOfTheDayId: isRound1 ? 'drv-6' : isRound5 ? 'drv-1' : isRound6 ? 'drv-23' : isRound7 ? 'drv-6' : isRound9 ? 'drv-23' : '',
       incidentNote: isRound1
         ? '🇦🇹 Открытие сезона 2027-1 в Австрии (Red Bull Ring — Спринт): Действующий чемпион Микола Ярема (kolyacoolguy) в дебютном заезде за Williams Racing стартовал 3-м, прорвался на 1-е место и разгромил пелотон с отрывом +12.722с (лучший круг 1:11.413)! Льюис Хэмилтон (Mercedes) и Юки Цунода (AlphaTauri) на подиуме. Сашко Громов (PABV) взял поул-позицию спринта за Aston Martin и финишировал 6-м, а его напарник Юрий Захарчук (KillerplautzeGer) взял 1 очко (P8). Вадим Манштейн (Ferrari) после старта с P2 опустился на P17, Денис Коваленко (Williams) совершил пит-стоп и стал 18-м. Макс Ферстаппен (Red Bull) сошёл (DNF).'
         : isRound5
@@ -417,7 +464,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
             ? '🇦🇺 Гран-при Австралии 2027-1 (Albert Park — Спринт): Плотный спринт в Мельбурне! Вадим Манштейн (_erich_manstein_, Ferrari) выиграл гонку (8 очков), опередив Сашка Писаренко (PABV, Aston Martin) всего на +0.825с, а Микола Ярема (kolyacoolguy, Williams) замкнул подиум (P3). Денис Коваленко (Williams) прорвался с 12-го на 5-е место (4 очка). Обладатель поула Юрий Захарчук (Kierplaut1) сошёл с дистанции (DNF) вместе с Хэмилтоном и Чжоу.'
             : isRound7
               ? '🇺🇸 Гран-при США 2027-1 (COTA — Спринт): Победа Миколы Яремы (kolyacoolguy, Williams Racing) с отрывом +1.065с! Юрий Захарчук (Kierplaut1, Aston Martin) финишировал 2-м с быстрейшим кругом спринта (1:37.328), Вадим Манштейн (Ferrari) взял 3-е место. Денис Коваленко (Williams) финишировал 4-м, а обладатель поула Сашко Писаренко (PABV) замкнул топ-5.'
-              : '',
+              : isRound9
+                ? '🇪🇸 Гран-при Испании 2027-1 (Barcelona-Catalunya — Спринт): Победа Вадима Манштейна (_erich_manstein_, Ferrari) с поул-позиции (8 очков)! Дуэт Williams Racing — Денис Коваленко (P2) и Микола Ярема (P3) — оформил двойной подиум, Сашко Писаренко стал 4-м, а Юрий Захарчук прорвался с 15-го на 7-е место (+8 позиций, 2 очка).'
+                : '',
       results: isRound1
         ? AUSTRIA_SPRINT_2027_RESULTS
         : isRound5
@@ -426,7 +475,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
             ? AUSTRALIA_SPRINT_2027_RESULTS
             : isRound7
               ? USA_SPRINT_2027_RESULTS
-              : []
+              : isRound9
+                ? SPAIN_SPRINT_2027_RESULTS
+                : []
     });
   }
 
@@ -438,16 +489,17 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
   const isRound6 = cal.round === 6;
   const isRound7 = cal.round === 7;
   const isRound8 = cal.round === 8;
+  const isRound9 = cal.round === 9;
 
   events.push({
     ...baseFields,
     id: `2027-race-${cal.round}`,
     title: cal.name,
     subtitle: `${cal.circuit.toUpperCase()} - ROUND ${cal.round}${cal.hasSprint ? ' (MAIN RACE)' : ''}`,
-    status: isRound1 || isRound2 || isRound3 || isRound4 || isRound5 || isRound6 || isRound7 || isRound8 ? 'completed' : 'upcoming',
+    status: isRound1 || isRound2 || isRound3 || isRound4 || isRound5 || isRound6 || isRound7 || isRound8 || isRound9 ? 'completed' : 'upcoming',
     isSprint: false,
-    fastestLapDriverId: isRound1 ? 'drv-1' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-11' : isRound5 ? 'drv-20' : isRound6 ? 'drv-6' : isRound7 ? 'drv-23' : isRound8 ? 'drv-1' : '',
-    driverOfTheDayId: isRound1 ? 'drv-23' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-9' : isRound5 ? 'drv-6' : isRound6 ? 'drv-6' : isRound7 ? 'drv-21' : isRound8 ? 'drv-1' : '',
+    fastestLapDriverId: isRound1 ? 'drv-1' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-11' : isRound5 ? 'drv-20' : isRound6 ? 'drv-6' : isRound7 ? 'drv-23' : isRound8 ? 'drv-1' : isRound9 ? 'drv-23' : '',
+    driverOfTheDayId: isRound1 ? 'drv-23' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-9' : isRound5 ? 'drv-6' : isRound6 ? 'drv-6' : isRound7 ? 'drv-21' : isRound8 ? 'drv-1' : isRound9 ? 'drv-20' : '',
     incidentNote: isRound1
       ? '🇦🇹 Гран-при Австрии 2027-1 (Red Bull Ring — Основная гонка): Драматичный финал уик-энда! Сашко Громов/Писаренко (PABV) приносит Aston Martin сенсационную победу (старт P5 → P1)! Вадим Манштейн (_erich_manstein_, Ferrari) совершил невероятный прорыв с 15-го места и финишировал 2-м всего в 1.512с от лидера! Юки Цунода (AlphaTauri) взял второй подиум за уик-энд (P3). Денис Коваленко (ProstoDenya, Williams) прорвался с последнего 20-го места на 6-е (+14 позиций)! Обладатель поула Микола Ярема (kolyacoolguy, Williams) и Серхио Перес (Red Bull) сошли с дистанции (DNF). Юрий Захарчук (KillerplautzeGer, Aston Martin) поставил абсолютный лучший круг гонки (1:07.035), но финишировал 15-м после 2 пит-стопов (без бонусного очка).'
       : isRound2
@@ -464,7 +516,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
                   ? '🇺🇸 Гран-при США 2027-1 (COTA — Основная гонка): Уверенная победа Вадима Манштейна (_erich_manstein_, Ferrari) с отрывом +26.263с и лучшим кругом (1:37.621, 26 очков)! Сашко Писаренко (PABV, Aston Martin) финишировал 2-м, а Даниэль Риккардо (AlphaTauri) сотворил сенсацию и взял подиум (P9 → P3). Юрий Захарчук (Kierplaut1) получил штраф +3 сек (P4), Денис Коваленко и Микола Ярема (Williams) финишировали на 5-м и 6-м местах.'
                   : isRound8
                     ? '🇺🇸 Гран-при Лас-Вегаса 2027-1 (Las Vegas Strip Circuit): Большой шлем и победный дубль Aston Martin на ночной трассе! Юрий Захарчук (Kierplaut1) выиграл с поула с лучшим кругом (1:36.051, 26 очков), а Сашко Писаренко (PABV) финишировал 2-м (+4.752с)! Оскар Пиастри (McLaren) замкнул подиум (P3), Даниэль Риккардо (AlphaTauri) прорвался с 12-го на 4-е место, а Микола Ярема (Williams) стал 5-м. Неудачная гонка для Вадима Манштейна (P17, 3 пит-стопа) и Дениса Коваленко (P18, штраф +3 сек). Окон и Норрис сошли (DNF).'
-                    : '',
+                    : isRound9
+                      ? '🇪🇸 Гран-при Испании 2027-1 (Barcelona-Catalunya — Основная гонка): Абсолютный уик-энд Вадима Манштейна (_erich_manstein_, Ferrari)! После победы в спринте он взял поул, выиграл основную гонку с отрывом +16.508с и поставил лучший круг (1:15.265, 26 очков)! Денис Коваленко (ProstoDenya, Williams) финишировал 2-м, а Гуаньюй Чжоу (Alfa Romeo) сенсационно забрал подиум (P3). Сашко Писаренко — 4-й, Микола Ярема — 5-й, Юрий Захарчук опустился с 7-го на 18-е место. Хюлькенберг и Ферстаппен сошли (DNF).'
+                      : '',
     results: isRound1
       ? AUSTRIA_RACE_2027_RESULTS
       : isRound2
@@ -481,7 +535,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
                   ? USA_RACE_2027_RESULTS
                   : isRound8
                     ? LAS_VEGAS_RACE_2027_RESULTS
-                    : []
+                    : isRound9
+                      ? SPAIN_RACE_2027_RESULTS
+                      : []
   });
 
   return events;
