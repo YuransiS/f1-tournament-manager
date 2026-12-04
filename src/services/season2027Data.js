@@ -351,6 +351,29 @@ const USA_RACE_2027_RESULTS = [
   { driverId: 'drv-13', grid: 10, stops: 2, bestLap: '1:39.082', totalTime: '+1:19.009', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' }
 ];
 
+const LAS_VEGAS_RACE_2027_RESULTS = [
+  { driverId: 'drv-1', grid: 1, stops: 2, bestLap: '1:36.051', totalTime: '43:01.892', penaltySeconds: 0, penaltyLabel: '🏆 Победа с поула + Fastest Lap (1:36.051)! Дубль Aston Martin!', status: 'FINISHED' },
+  { driverId: 'drv-11', grid: 3, stops: 2, bestLap: '1:36.242', totalTime: '+4.752', penaltySeconds: 0, penaltyLabel: '🥈 Победный дубль 1-2 Aston Martin (P2)', status: 'FINISHED' },
+  { driverId: 'drv-19', grid: 6, stops: 2, bestLap: '1:37.174', totalTime: '+9.918', penaltySeconds: 0, penaltyLabel: '🥉 Подиум McLaren (P6 → P3)', status: 'FINISHED' },
+  { driverId: 'drv-21', grid: 12, stops: 2, bestLap: '1:36.951', totalTime: '+10.030', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P12 → P4 (+8 позиций, AlphaTauri)', status: 'FINISHED' },
+  { driverId: 'drv-6', grid: 2, stops: 2, bestLap: '1:36.743', totalTime: '+13.752', penaltySeconds: 0, penaltyLabel: 'Топ-5 для Williams Racing', status: 'FINISHED' },
+  { driverId: 'drv-25', grid: 8, stops: 2, bestLap: '1:37.289', totalTime: '+16.006', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-18', grid: 11, stops: 2, bestLap: '1:37.451', totalTime: '+17.510', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-9', grid: 13, stops: 1, bestLap: '1:38.337', totalTime: '+18.406', penaltySeconds: 0, penaltyLabel: 'Стратегия 1 пит-стопа (+5 позиций)', status: 'FINISHED' },
+  { driverId: 'drv-20', grid: 16, stops: 2, bestLap: '1:37.398', totalTime: '+21.670', penaltySeconds: 0, penaltyLabel: '⚡ Двойные очки Alfa Romeo (+7 позиций)', status: 'FINISHED' },
+  { driverId: 'drv-8', grid: 17, stops: 2, bestLap: '1:37.262', totalTime: '+21.984', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P17 → P10 (+7 позиций, Haas)', status: 'FINISHED' },
+  { driverId: 'drv-22', grid: 9, stops: 2, bestLap: '1:37.728', totalTime: '+22.223', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-26', grid: 14, stops: 2, bestLap: '1:36.732', totalTime: '+23.803', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-15', grid: 7, stops: 2, bestLap: '1:36.199', totalTime: '+24.094', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-12', grid: 20, stops: 2, bestLap: '1:37.124', totalTime: '+34.054', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-5', grid: 18, stops: 1, bestLap: '1:38.176', totalTime: '+43.721', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-16', grid: 10, stops: 3, bestLap: '1:37.825', totalTime: '+51.625', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-23', grid: 4, stops: 3, bestLap: '1:36.402', totalTime: '+1:16.290', penaltySeconds: 0, penaltyLabel: '3 пит-стопа • Старт P4 → P17', status: 'FINISHED' },
+  { driverId: 'drv-17', grid: 5, stops: 2, bestLap: '1:36.300', totalTime: '+1:20.400', penaltySeconds: 3, penaltyLabel: '⚠️ Штраф x1 (+3 secs.) • Старт P5 → P18', status: 'FINISHED' },
+  { driverId: 'drv-13', grid: 19, stops: 2, bestLap: '1:37.856', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' },
+  { driverId: 'drv-7', grid: 15, stops: 2, bestLap: '1:36.412', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' }
+];
+
 // Official 2027-1 Season Races based on FIA CALENDAR 2027-1 (23 Rounds + Sprint weekends)
 export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
   const baseFields = {
@@ -414,16 +437,17 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
   const isRound5 = cal.round === 5;
   const isRound6 = cal.round === 6;
   const isRound7 = cal.round === 7;
+  const isRound8 = cal.round === 8;
 
   events.push({
     ...baseFields,
     id: `2027-race-${cal.round}`,
     title: cal.name,
     subtitle: `${cal.circuit.toUpperCase()} - ROUND ${cal.round}${cal.hasSprint ? ' (MAIN RACE)' : ''}`,
-    status: isRound1 || isRound2 || isRound3 || isRound4 || isRound5 || isRound6 || isRound7 ? 'completed' : 'upcoming',
+    status: isRound1 || isRound2 || isRound3 || isRound4 || isRound5 || isRound6 || isRound7 || isRound8 ? 'completed' : 'upcoming',
     isSprint: false,
-    fastestLapDriverId: isRound1 ? 'drv-1' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-11' : isRound5 ? 'drv-20' : isRound6 ? 'drv-6' : isRound7 ? 'drv-23' : '',
-    driverOfTheDayId: isRound1 ? 'drv-23' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-9' : isRound5 ? 'drv-6' : isRound6 ? 'drv-6' : isRound7 ? 'drv-21' : '',
+    fastestLapDriverId: isRound1 ? 'drv-1' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-11' : isRound5 ? 'drv-20' : isRound6 ? 'drv-6' : isRound7 ? 'drv-23' : isRound8 ? 'drv-1' : '',
+    driverOfTheDayId: isRound1 ? 'drv-23' : isRound2 ? 'drv-11' : isRound3 ? 'drv-1' : isRound4 ? 'drv-9' : isRound5 ? 'drv-6' : isRound6 ? 'drv-6' : isRound7 ? 'drv-21' : isRound8 ? 'drv-1' : '',
     incidentNote: isRound1
       ? '🇦🇹 Гран-при Австрии 2027-1 (Red Bull Ring — Основная гонка): Драматичный финал уик-энда! Сашко Громов/Писаренко (PABV) приносит Aston Martin сенсационную победу (старт P5 → P1)! Вадим Манштейн (_erich_manstein_, Ferrari) совершил невероятный прорыв с 15-го места и финишировал 2-м всего в 1.512с от лидера! Юки Цунода (AlphaTauri) взял второй подиум за уик-энд (P3). Денис Коваленко (ProstoDenya, Williams) прорвался с последнего 20-го места на 6-е (+14 позиций)! Обладатель поула Микола Ярема (kolyacoolguy, Williams) и Серхио Перес (Red Bull) сошли с дистанции (DNF). Юрий Захарчук (KillerplautzeGer, Aston Martin) поставил абсолютный лучший круг гонки (1:07.035), но финишировал 15-м после 2 пит-стопов (без бонусного очка).'
       : isRound2
@@ -438,7 +462,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
                 ? '🇦🇺 Гран-при Австралии 2027-1 (Albert Park — Основная гонка): Триумф Williams Racing под дождём в Мельбурне! Микола Ярема (kolyacoolguy) выиграл гонку с лучшим кругом (1:23.900, 26 очков), а Денис Коваленко (ProstoDenya) на стратегии 1 пит-стопа дополнил двойной подиум команды на 3-м месте! Сашко Писаренко (PABV, Aston Martin) финишировал 2-м (+2.983с). Обладатель поула Вадим Манштейн (_erich_manstein_, Ferrari) сошёл (DNF) вместе с Ферстаппеном и Боттасом, а Юрий Захарчук (Kierplaut1) прорвался с 19-го на 11-е место.'
                 : isRound7
                   ? '🇺🇸 Гран-при США 2027-1 (COTA — Основная гонка): Уверенная победа Вадима Манштейна (_erich_manstein_, Ferrari) с отрывом +26.263с и лучшим кругом (1:37.621, 26 очков)! Сашко Писаренко (PABV, Aston Martin) финишировал 2-м, а Даниэль Риккардо (AlphaTauri) сотворил сенсацию и взял подиум (P9 → P3). Юрий Захарчук (Kierplaut1) получил штраф +3 сек (P4), Денис Коваленко и Микола Ярема (Williams) финишировали на 5-м и 6-м местах.'
-                  : '',
+                  : isRound8
+                    ? '🇺🇸 Гран-при Лас-Вегаса 2027-1 (Las Vegas Strip Circuit): Большой шлем и победный дубль Aston Martin на ночной трассе! Юрий Захарчук (Kierplaut1) выиграл с поула с лучшим кругом (1:36.051, 26 очков), а Сашко Писаренко (PABV) финишировал 2-м (+4.752с)! Оскар Пиастри (McLaren) замкнул подиум (P3), Даниэль Риккардо (AlphaTauri) прорвался с 12-го на 4-е место, а Микола Ярема (Williams) стал 5-м. Неудачная гонка для Вадима Манштейна (P17, 3 пит-стопа) и Дениса Коваленко (P18, штраф +3 сек). Окон и Норрис сошли (DNF).'
+                    : '',
     results: isRound1
       ? AUSTRIA_RACE_2027_RESULTS
       : isRound2
@@ -453,7 +479,9 @@ export const DEFAULT_RACES_2027_1 = CALENDAR_2027_1.flatMap((cal) => {
                 ? AUSTRALIA_RACE_2027_RESULTS
                 : isRound7
                   ? USA_RACE_2027_RESULTS
-                  : []
+                  : isRound8
+                    ? LAS_VEGAS_RACE_2027_RESULTS
+                    : []
   });
 
   return events;
@@ -523,7 +551,8 @@ export const DEFAULT_PENALTIES_2027_1 = [
   { id: 'pen-2027-3', driverId: 'drv-23', raceId: '2027-race-4', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-05-09' },
   { id: 'pen-2027-4', driverId: 'drv-12', raceId: '2027-race-6-sprint', type: 'TIME', value: 5, reason: 'Time penalty x1 (+5 secs.)', date: '2027-06-05' },
   { id: 'pen-2027-5', driverId: 'drv-15', raceId: '2027-race-6-sprint', type: 'TIME', value: 5, reason: 'Time penalty x1 (+5 secs.)', date: '2027-06-05' },
-  { id: 'pen-2027-6', driverId: 'drv-1', raceId: '2027-race-7', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-06-20' }
+  { id: 'pen-2027-6', driverId: 'drv-1', raceId: '2027-race-7', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-06-20' },
+  { id: 'pen-2027-7', driverId: 'drv-17', raceId: '2027-race-8', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-07-04' }
 ];
 
 export const SEASON_2027_1_DATA = {
