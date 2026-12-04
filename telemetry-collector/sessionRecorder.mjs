@@ -27,6 +27,7 @@ export class SessionRecorder {
     this.telemetry = new Array(MAX_CARS).fill(null);
     this.status = new Array(MAX_CARS).fill(null);
     this.damage = new Array(MAX_CARS).fill(null);
+    this.bestLapMs = new Array(MAX_CARS).fill(0);
     this.lapHistory = {};
     this.finalClassification = null;
     this.trackOutline = [];
@@ -99,6 +100,11 @@ export class SessionRecorder {
       return this.numActiveCars;
     }
     return 20;
+  }
+
+  isRaceSession() {
+    const st = this.session?.sessionType;
+    return typeof st === 'number' && st >= 10 && st <= 12;
   }
 
   pushEvent(type, label, extra = {}) {
@@ -189,6 +195,9 @@ export class SessionRecorder {
     for (let i = 0; i < count; i++) {
       const ld = cars[i];
       if (!ld) continue;
+      if (ld.lastLapTimeMs > 0 && (this.bestLapMs[i] === 0 || ld.lastLapTimeMs < this.bestLapMs[i])) {
+        this.bestLapMs[i] = ld.lastLapTimeMs;
+      }
       const prevPit = this.prevState.pitStatus[i];
       if (prevPit === 0 && (ld.pitStatus === 1 || ld.pitStatus === 2)) {
         const d = this.resolveDriver(i);
@@ -238,6 +247,7 @@ export class SessionRecorder {
     } else if (code === 'PENA' && d && details.time > 0) {
       this.pushEvent('PENALTY', `Штраф +${details.time}с: ${d.name}`, { carIdx: details.vehicleIdx, driverName: d.name, seconds: details.time });
     } else if (code === 'OVTK') {
+      if (!this.isRaceSession()) return;
       const overtaker = this.resolveDriver(details.overtakingVehicleIdx);
       const overtaken = this.resolveDriver(details.beingOvertakenVehicleIdx);
       if (!overtaker.isAi || !overtaken.isAi) {
@@ -256,6 +266,11 @@ export class SessionRecorder {
   onSessionHistory(hist) {
     if (!hist || typeof hist.carIdx !== 'number') return;
     this.lapHistory[hist.carIdx] = hist;
+    for (const l of hist.laps || []) {
+      if (l.lapMs > 0 && l.valid !== false && (this.bestLapMs[hist.carIdx] === 0 || l.lapMs < this.bestLapMs[hist.carIdx])) {
+        this.bestLapMs[hist.carIdx] = l.lapMs;
+      }
+    }
   }
 
   onFinalClassification(fc) {
@@ -270,22 +285,43 @@ export class SessionRecorder {
     }
 
     const count = this.getActiveCarCount();
-    const cars = [];
+    const isRace = this.isRaceSession();
+    const activeEntries = [];
     for (let i = 0; i < count; i++) {
       const ld = this.lapData[i];
       if (!ld || ld.carPosition === 0) continue;
+      activeEntries.push({ i, ld });
+    }
+    if (activeEntries.length === 0) return false;
+
+    activeEntries.sort((a, b) => a.ld.carPosition - b.ld.carPosition);
+    const leaderBest = !isRace
+      ? (this.bestLapMs[activeEntries[0].i] || activeEntries[0].ld.lastLapTimeMs || 0)
+      : 0;
+
+    let prevBest = 0;
+    const cars = activeEntries.map(({ i, ld }, idx) => {
       const m = this.motion[i];
       const tel = this.telemetry[i];
       const st = this.status[i];
       const dmg = this.damage[i];
 
-      cars.push([
+      const carBest = this.bestLapMs[i] || ld.lastLapTimeMs || 0;
+      const deltaLeaderMs = isRace
+        ? (ld.deltaToRaceLeaderMs || 0)
+        : (idx === 0 || carBest <= 0 || leaderBest <= 0 ? 0 : Math.max(0, carBest - leaderBest));
+      const deltaFrontMs = isRace
+        ? (ld.deltaToCarInFrontMs || 0)
+        : (idx === 0 || carBest <= 0 || prevBest <= 0 ? 0 : Math.max(0, carBest - prevBest));
+      if (carBest > 0) prevBest = carBest;
+
+      return [
         i,
         ld.carPosition,
         ld.currentLapNum,
         Math.round(ld.lapDistance || 0),
-        ld.deltaToRaceLeaderMs || 0,
-        ld.deltaToCarInFrontMs || 0,
+        deltaLeaderMs,
+        deltaFrontMs,
         tel?.speed || 0,
         st?.visualTyreCompound || 16,
         st?.tyresAgeLaps || 0,
@@ -299,11 +335,10 @@ export class SessionRecorder {
         Math.round(m?.x || 0),
         Math.round(m?.z || 0),
         ld.resultStatus || 2,
-        ld.lastLapTimeMs || 0
-      ]);
-    }
+        isRace ? (ld.lastLapTimeMs || 0) : carBest
+      ];
+    });
 
-    if (cars.length === 0) return false;
     this.lastFrameTime = t;
     this.frames.push({
       t,
@@ -317,6 +352,7 @@ export class SessionRecorder {
 
   buildLiveSnapshot(ended = false) {
     const count = this.getActiveCarCount();
+    const isRace = this.isRaceSession();
     const trackInfo = TRACK_MAP[this.session?.trackId] || { name: 'Unknown Circuit', slug: 'unknown' };
     const drivers = [];
 
@@ -328,6 +364,7 @@ export class SessionRecorder {
       const tel = this.telemetry[i];
       const st = this.status[i];
       const dmg = this.damage[i];
+      const bestLapMs = this.bestLapMs[i] || ld.lastLapTimeMs || 0;
 
       drivers.push({
         ...info,
@@ -335,7 +372,8 @@ export class SessionRecorder {
         gridPosition: ld.gridPosition || ld.carPosition,
         lap: ld.currentLapNum,
         lapDistance: Math.round(ld.lapDistance || 0),
-        lastLapMs: ld.lastLapTimeMs || 0,
+        lastLapMs: isRace ? (ld.lastLapTimeMs || 0) : bestLapMs,
+        bestLapMs,
         currentLapMs: ld.currentLapTimeMs || 0,
         deltaFrontMs: ld.deltaToCarInFrontMs || 0,
         deltaLeaderMs: ld.deltaToRaceLeaderMs || 0,
@@ -359,6 +397,18 @@ export class SessionRecorder {
     }
 
     drivers.sort((a, b) => a.position - b.position);
+
+    if (!isRace && drivers.length > 0) {
+      const leaderBest = drivers[0].bestLapMs || drivers[0].lastLapMs || 0;
+      let prevBest = 0;
+      for (let idx = 0; idx < drivers.length; idx++) {
+        const d = drivers[idx];
+        const carBest = d.bestLapMs || d.lastLapMs || 0;
+        d.deltaLeaderMs = idx === 0 || carBest <= 0 || leaderBest <= 0 ? 0 : Math.max(0, carBest - leaderBest);
+        d.deltaFrontMs = idx === 0 || carBest <= 0 || prevBest <= 0 ? 0 : Math.max(0, carBest - prevBest);
+        if (carBest > 0) prevBest = carBest;
+      }
+    }
 
     return {
       updatedAt: Date.now(),

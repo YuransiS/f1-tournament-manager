@@ -104,7 +104,7 @@ async function saveAndUploadArchive(archive, options = {}) {
 
 async function archiveSession(recorder, options = {}) {
   if (recorder.archived) return null;
-  if (!options.force && recorder.frames.length < 15 && !recorder.finalClassification) {
+  if (!options.force && (!recorder.session || recorder.session.trackId < 0 || recorder.frames.length < 15)) {
     return null;
   }
   recorder.archived = true;
@@ -244,7 +244,7 @@ async function startCollector() {
     packetCount++;
     if (recorder.isSessionChange(header)) {
       log(`Session changed -> archiving previous session (${recorder.frames.length} frames)`);
-      if (!recorder.archived && (recorder.frames.length >= 15 || recorder.finalClassification)) {
+      if (!recorder.archived && recorder.session && recorder.session.trackId >= 0 && recorder.frames.length >= 15) {
         recorder.archived = true;
         const finishedArchive = recorder.buildArchivePayload();
         saveAndUploadArchive(finishedArchive).catch((e) => log(`Session switch archive error: ${e.message}`));

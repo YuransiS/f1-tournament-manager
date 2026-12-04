@@ -433,6 +433,7 @@ export default function TelemetryLiveReplayView({ embedded = false, race = null 
       const fr = activeArchive.frames?.[Math.min(frameIndex, totalFrames - 1)];
       return {
         trackName: activeArchive.meta?.trackName || 'Unknown Track',
+        sessionType: activeArchive.meta?.sessionType ?? 10,
         sessionTypeName: activeArchive.meta?.sessionTypeName || 'Race',
         totalLaps: activeArchive.meta?.totalLaps || 0,
         currentLap: fr?.l || 1,
@@ -446,11 +447,37 @@ export default function TelemetryLiveReplayView({ embedded = false, race = null 
     return null;
   }, [effectiveMode, liveStatus.data, activeArchive, frameIndex, totalFrames]);
 
+  const isQualiOrPractice = useMemo(() => {
+    const st = currentFrameMeta?.sessionType;
+    if (typeof st === 'number') return (st >= 1 && st <= 9) || st === 13;
+    return /qualifying|practice|time trial/i.test(currentFrameMeta?.sessionTypeName || '');
+  }, [currentFrameMeta]);
+
+  const displayedDrivers = useMemo(() => {
+    if (!isQualiOrPractice || activeDrivers.length === 0) return activeDrivers;
+    const bestByCar = new Map();
+    const hist = activeArchive?.lapHistory || {};
+    for (const [carKey, h] of Object.entries(hist)) {
+      const validLaps = (h?.laps || []).filter((l) => l.lapMs > 0 && l.valid !== false).map((l) => l.lapMs);
+      if (validLaps.length > 0) bestByCar.set(Number(carKey), Math.min(...validLaps));
+    }
+    const leaderBest = bestByCar.get(activeDrivers[0].carIdx) || activeDrivers[0].bestLapMs || activeDrivers[0].lastLapMs || 0;
+    let prevBest = 0;
+    return activeDrivers.map((d, idx) => {
+      const lapMs = bestByCar.get(d.carIdx) || d.bestLapMs || d.lastLapMs || 0;
+      const deltaLeaderMs = idx === 0 || lapMs <= 0 || leaderBest <= 0 ? 0 : Math.max(0, lapMs - leaderBest);
+      const deltaFrontMs = idx === 0 || lapMs <= 0 || prevBest <= 0 ? 0 : Math.max(0, lapMs - prevBest);
+      if (lapMs > 0) prevBest = lapMs;
+      return { ...d, lastLapMs: lapMs, deltaLeaderMs, deltaFrontMs };
+    });
+  }, [activeDrivers, isQualiOrPractice, activeArchive]);
+
   const activeEvents = useMemo(() => {
     const raw = effectiveMode === 'live' ? liveStatus.data?.events || [] : activeArchive?.events || [];
-    const filtered = eventFilter === 'ALL' ? raw : raw.filter((e) => e.type === eventFilter);
+    const cleaned = isQualiOrPractice ? raw.filter((e) => e.type !== 'OVERTAKE') : raw;
+    const filtered = eventFilter === 'ALL' ? cleaned : cleaned.filter((e) => e.type === eventFilter);
     return [...filtered].reverse();
-  }, [effectiveMode, liveStatus.data, activeArchive, eventFilter]);
+  }, [effectiveMode, liveStatus.data, activeArchive, eventFilter, isQualiOrPractice]);
 
   const trackOutline = useMemo(() => {
     if (effectiveMode === 'live') return liveStatus.data?.trackOutline || [];
@@ -870,7 +897,7 @@ export default function TelemetryLiveReplayView({ embedded = false, race = null 
                         <th>ПИЛОТ</th>
                         <th style={{ textAlign: 'right' }}>ИНТ</th>
                         <th style={{ textAlign: 'right' }}>ЛИДЕР</th>
-                        <th style={{ textAlign: 'center' }}>ПОСЛ. КРУГ</th>
+                        <th style={{ textAlign: 'center' }}>{isQualiOrPractice ? 'ЛУЧШИЙ КРУГ' : 'ПОСЛ. КРУГ'}</th>
                         <th style={{ textAlign: 'center' }}>ШИНЫ</th>
                         <th style={{ textAlign: 'center' }}>ПИТ</th>
                         <th style={{ textAlign: 'center' }}>ШТРАФ</th>
@@ -879,7 +906,7 @@ export default function TelemetryLiveReplayView({ embedded = false, race = null 
                       </tr>
                     </thead>
                     <tbody>
-                      {activeDrivers.map((d) => {
+                      {displayedDrivers.map((d) => {
                         const isHuman = !d.isAi;
                         const isSelected = selectedCarIdx === d.carIdx;
                         const tyreMeta = COMPOUND_BY_CODE[d.tyre] || COMPOUND_META[17];
