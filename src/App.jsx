@@ -9,6 +9,7 @@ const RacesView = lazy(() => import('./components/RacesView'));
 const DriversView = lazy(() => import('./components/DriversView'));
 const StartingGridView = lazy(() => import('./components/StartingGridView'));
 const F1Calendar2027View = lazy(() => import('./components/F1Calendar2027View'));
+const TelemetryLiveReplayView = lazy(() => import('./components/TelemetryLiveReplayView'));
 
 import {
   getActiveSeason,
@@ -23,7 +24,7 @@ function getTabFromUrl() {
   const path = window.location.pathname.toLowerCase().replace(/^\//, '');
   const hash = window.location.hash.toLowerCase().replace(/^#/, '');
 
-  const validTabs = ['standings', 'charts', 'races', 'drivers', 'starting-grid', 'calendar', 'calendar-2027'];
+  const validTabs = ['standings', 'charts', 'races', 'telemetry', 'drivers', 'starting-grid', 'calendar', 'calendar-2027'];
 
   if (validTabs.includes(path)) return path === 'calendar-2027' ? 'calendar' : path;
   if (validTabs.includes(hash)) return hash === 'calendar-2027' ? 'calendar' : hash;
@@ -35,6 +36,26 @@ export default function App() {
   const [data, setData] = useState(() => getTournamentData(activeSeason));
   const [activeTab, setActiveTabState] = useState(() => getTabFromUrl());
   const [isSeasonModalOpen, setIsSeasonModalOpen] = useState(false);
+  const [isLiveRace, setIsLiveRace] = useState(false);
+
+  // Light check for active live race telemetry
+  useEffect(() => {
+    let cancelled = false;
+    const checkLive = () => {
+      fetch('/api/telemetry/live', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : { active: false }))
+        .then((json) => {
+          if (!cancelled) setIsLiveRace(Boolean(json?.active));
+        })
+        .catch(() => {});
+    };
+    checkLive();
+    const timer = setInterval(checkLive, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
 
   // Switch between Season 2026 and Season 2027-1
   const handleSwitchSeason = (seasonId) => {
@@ -81,6 +102,7 @@ export default function App() {
         activeSeason={activeSeason}
         onSwitchSeason={handleSwitchSeason}
         onOpenSeasonModal={() => setIsSeasonModalOpen(true)}
+        isLiveRace={isLiveRace}
       />
 
       {activeTab === 'standings' && (
@@ -127,6 +149,10 @@ export default function App() {
               onNavigateTab={setActiveTab}
               activeSeason={activeSeason}
             />
+          )}
+
+          {activeTab === 'telemetry' && (
+            <TelemetryLiveReplayView />
           )}
 
           {activeTab === 'drivers' && (

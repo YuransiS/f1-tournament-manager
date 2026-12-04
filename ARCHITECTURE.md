@@ -5,7 +5,8 @@
 - **Styling:** Tailwind CSS v4 (`@import "tailwindcss"`) with `@layer base` custom F1 Dark Telemetry CSS (`src/index.css`), Titillium Web & Inter typography
 - **Animations & Icons:** Framer Motion 13.1, Lucide React 1.28
 - **Media & Export:** `html-to-image`, `gifenc`, `canvas-confetti`
-- **Data Layer:** LocalStorage with fallback to curated initial data (`src/services/initialData.js`, `src/services/storage.js`)
+- **Telemetry Backend:** Vercel Functions (`api/telemetry/live.js` using `@vercel/functions` Runtime Cache + `api/telemetry/sessions.js` using `@vercel/blob` Public Storage `f1-telemetry-blob`)
+- **Data Layer:** LocalStorage with fallback to curated initial data (`src/services/initialData.js`, `src/services/storage.js`) + Vercel Blob session archives (`telemetry/sessions/*.json`)
 
 ---
 
@@ -24,7 +25,11 @@
 - `src/components/F1AstonMartinBreakingCard.jsx`: Season 2027-1 official Aston Martin Aramco press release & downloadable 1:1 broadcast `BREAKING` PNG poster announcing Yurii Zakharchuk (`#69`) and Alexsandr Pisarenko (`#95`), featuring transfer domino context and live computed constructor telemetry.
 - `src/components/ChartsView.jsx`: Dedicated analytics view with cumulative points progression race chart (Личный зачёт Top 10 + Кубок конструкторов) with SVG telemetry curves, animated milestone dots, leader callouts, and race step simulation.
 - `src/components/F1PointsProgressionChart.jsx`: Core responsive SVG chart component rendering cumulative points lines, dots, hover HUD telemetry, and filters.
-- `src/components/RacesView.jsx`: Complete list of Grand Prix events, season switcher linking to 2027-1 calendar, sprint races, sub-tabs (`Протокол и Подиум`, `ТВ-Графика 1:1`, `Driver of the Day 🌟`, `Решение Стюардов`, `Пресс-Релиз ФИА`), track layouts, and race result breakdowns with driver flags, racing numbers, and grid delta badges.
+- `src/components/RacesView.jsx`: Complete list of Grand Prix events, season switcher linking to 2027-1 calendar, sprint races, sub-tabs (`Протокол и Подиум`, `ТВ-Графика 1:1`, `Телеметрия и Таймлайн`, `Driver of the Day 🌟`, `Решение Стюардов`, `Пресс-Релиз ФИА`), track layouts, and race result breakdowns with driver flags, racing numbers, and grid delta badges.
+- `src/components/TelemetryLiveReplayView.jsx`: Real-time live race timing tower + scrubbable 1 Hz replay timeline player with 2D SVG track map, filterable race control feed, tyre stint strategy bars, lap-by-lap position/gap charts, and automated post-race debrief (`src/utils/telemetryAnalytics.js`).
+- `api/telemetry/live.js`: Vercel Serverless Function storing/serving live 1 Hz race snapshots in Vercel Runtime Cache (`getCache({ namespace: 'f1-live' })`) protected by `TELEMETRY_INGEST_KEY`.
+- `api/telemetry/sessions.js`: Vercel Serverless Function archiving full compressed race timelines (`telemetry/sessions/<id>.json`) and index (`telemetry/index.json`) in Vercel Blob (`@vercel/blob`).
+- `telemetry-collector/`: Local Windows Node.js F1 23 UDP bridge (`f123Parser.mjs`, `sessionRecorder.mjs`, `index.mjs`) bound to `F1_23.exe` via `watch-f1-23.ps1` + `start-watcher-hidden.vbs` (HKCU Run autostart), listening on UDP `20777` and local status server `127.0.0.1:20778`.
 - `src/components/DriversView.jsx`: Driver profiles, stats (wins, podiums, fastest laps), penalties, and team assignments.
 - `src/components/F1StandingsBroadcastCard.jsx`: TV broadcast 16:9 graphic card with exportable snapshot view.
 - `src/components/F1StartingGridIntro.tsx`: Official F1 TV broadcast intro graphic with seamless 50%/50% split shutter doors aligned to `w-[200%]` parent-relative coordinates so it aligns seamlessly in both embedded 16:9 tab mode and fullscreen mode.

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Flag, Award, AlertCircle, FileText, ShieldAlert, Trophy, Star, Tv, Zap } from 'lucide-react';
+import { Calendar, Flag, Award, AlertCircle, FileText, ShieldAlert, Trophy, Star, Tv, Zap, Activity } from 'lucide-react';
 import { calculateRacePoints } from '../services/storage';
 import FlagIcon from './FlagIcon';
 import TeamLogo from './TeamLogo';
@@ -8,6 +8,7 @@ import F1BroadcastSplitResultCard from './F1BroadcastSplitResultCard';
 import F1CancelledPressRelease from './F1CancelledPressRelease';
 import F1PenaltyAnnouncement from './F1PenaltyAnnouncement';
 import F1DriverOfTheDayCard from './F1DriverOfTheDayCard';
+import TelemetryLiveReplayView from './TelemetryLiveReplayView';
 import { DRIVER_NUMBER_MAP } from '../utils/f1CircuitHelper';
 
 const TRACK_LAYOUTS = {
@@ -239,6 +240,13 @@ export default function RacesView({ races, drivers, teams, pointsMap, fastestLap
               <Tv size={16} /> ТВ-Графика 1:1
             </button>
             <button
+              className={`btn btn-sm ${viewMode === 'telemetry' ? 'btn-primary' : ''}`}
+              onClick={() => setViewMode('telemetry')}
+              style={{ padding: '8px 16px', fontWeight: '700' }}
+            >
+              <Activity size={16} /> Телеметрия и Таймлайн
+            </button>
+            <button
               className={`btn btn-sm ${viewMode === 'dotd' ? 'btn-primary' : ''}`}
               onClick={() => setViewMode('dotd')}
               style={{ background: viewMode === 'dotd' ? 'linear-gradient(90deg, #FFD700 0%, #FFA500 100%)' : 'var(--bg-card-hover)', color: viewMode === 'dotd' ? '#000' : '#FFF', padding: '8px 16px', fontWeight: '800' }}
@@ -280,6 +288,8 @@ export default function RacesView({ races, drivers, teams, pointsMap, fastestLap
           defaultDriverId={activeRace.driverOfTheDayId || activeRace.fastestLapDriverId || fullResults[0].driverId}
           activeRaceId={activeRace.id}
         />
+      ) : viewMode === 'telemetry' ? (
+        <TelemetryLiveReplayView embedded race={activeRace} />
       ) : viewMode === 'tv-broadcast' ? (
         <F1BroadcastSplitResultCard
           raceTitle={activeRace.title}

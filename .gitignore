@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Telemetry collector secrets, logs & local backups
+telemetry-collector/.env
+telemetry-collector/collector.log
+telemetry-collector/recordings/
+.env.local
+

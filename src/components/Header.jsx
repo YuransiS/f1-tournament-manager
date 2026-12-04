@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trophy, TrendingUp, Flag, Users, Download, Zap, Calendar, Sparkles } from 'lucide-react';
+import { Trophy, TrendingUp, Flag, Users, Download, Zap, Calendar, Sparkles, Activity } from 'lucide-react';
 
 export default function Header({
   activeTab,
@@ -7,7 +7,8 @@ export default function Header({
   onExportData,
   activeSeason = '2027-1',
   onSwitchSeason,
-  onOpenSeasonModal
+  onOpenSeasonModal,
+  isLiveRace = false
 }) {
   const is2027 = activeSeason === '2027-1';
 
@@ -134,6 +135,28 @@ export default function Header({
         >
           <Flag size={18} />
           Заезды ({is2027 ? '23 этапа' : '2026'})
+        </button>
+
+        <button
+          className={`nav-btn ${activeTab === 'telemetry' ? 'active' : ''}`}
+          onClick={() => setActiveTab('telemetry')}
+          style={{ position: 'relative' }}
+        >
+          <Activity size={18} color={isLiveRace ? '#EF4444' : activeTab === 'telemetry' ? '#FFF' : '#38BDF8'} />
+          Телеметрия
+          {isLiveRace && (
+            <span style={{
+              fontSize: '0.58rem',
+              background: '#E10600',
+              color: '#FFF',
+              padding: '1px 5px',
+              borderRadius: '4px',
+              fontWeight: '900',
+              marginLeft: '4px'
+            }}>
+              LIVE
+            </span>
+          )}
         </button>
 
         <button
