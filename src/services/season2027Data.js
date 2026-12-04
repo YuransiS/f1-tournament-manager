@@ -357,14 +357,14 @@ const LAS_VEGAS_RACE_2027_RESULTS = [
   { driverId: 'drv-19', grid: 6, stops: 2, bestLap: '1:37.174', totalTime: '+9.918', penaltySeconds: 0, penaltyLabel: '🥉 Подиум McLaren (P6 → P3)', status: 'FINISHED' },
   { driverId: 'drv-21', grid: 12, stops: 2, bestLap: '1:36.951', totalTime: '+10.030', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P12 → P4 (+8 позиций, AlphaTauri)', status: 'FINISHED' },
   { driverId: 'drv-6', grid: 2, stops: 2, bestLap: '1:36.743', totalTime: '+13.752', penaltySeconds: 0, penaltyLabel: 'Топ-5 для Williams Racing', status: 'FINISHED' },
-  { driverId: 'drv-25', grid: 8, stops: 2, bestLap: '1:37.289', totalTime: '+16.006', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-18', grid: 11, stops: 2, bestLap: '1:37.451', totalTime: '+17.510', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-9', grid: 13, stops: 1, bestLap: '1:38.337', totalTime: '+18.406', penaltySeconds: 0, penaltyLabel: 'Стратегия 1 пит-стопа (+5 позиций)', status: 'FINISHED' },
   { driverId: 'drv-20', grid: 16, stops: 2, bestLap: '1:37.398', totalTime: '+21.670', penaltySeconds: 0, penaltyLabel: '⚡ Двойные очки Alfa Romeo (+7 позиций)', status: 'FINISHED' },
-  { driverId: 'drv-8', grid: 17, stops: 2, bestLap: '1:37.262', totalTime: '+21.984', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P17 → P10 (+7 позиций, Haas)', status: 'FINISHED' },
+  { driverId: 'drv-8', grid: 17, stops: 2, bestLap: '1:37.262', totalTime: '+21.984', penaltySeconds: 0, penaltyLabel: '⚡ Прорыв P17 → P9 (+8 позиций, Haas)', status: 'FINISHED' },
   { driverId: 'drv-22', grid: 9, stops: 2, bestLap: '1:37.728', totalTime: '+22.223', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-26', grid: 14, stops: 2, bestLap: '1:36.732', totalTime: '+23.803', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-15', grid: 7, stops: 2, bestLap: '1:36.199', totalTime: '+24.094', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
+  { driverId: 'drv-25', grid: 8, stops: 2, bestLap: '1:37.289', totalTime: '+26.006', penaltySeconds: 10, penaltyLabel: '⚠️ Штраф +10 сек (P6 → P13)', status: 'FINISHED' },
   { driverId: 'drv-12', grid: 20, stops: 2, bestLap: '1:37.124', totalTime: '+34.054', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-5', grid: 18, stops: 1, bestLap: '1:38.176', totalTime: '+43.721', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-16', grid: 10, stops: 3, bestLap: '1:37.825', totalTime: '+51.625', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
@@ -412,10 +412,10 @@ const SPAIN_RACE_2027_RESULTS = [
   { driverId: 'drv-12', grid: 17, stops: 1, bestLap: '1:16.721', totalTime: '+44.474', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-7', grid: 20, stops: 1, bestLap: '1:16.539', totalTime: '+45.143', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-15', grid: 14, stops: 1, bestLap: '1:16.683', totalTime: '+45.495', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
-  { driverId: 'drv-16', grid: 12, stops: 1, bestLap: '1:16.704', totalTime: '+46.123', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-13', grid: 15, stops: 1, bestLap: '1:16.589', totalTime: '+46.358', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
   { driverId: 'drv-5', grid: 18, stops: 1, bestLap: '1:16.814', totalTime: '+46.975', penaltySeconds: 0, penaltyLabel: '', status: 'FINISHED' },
-  { driverId: 'drv-1', grid: 7, stops: 1, bestLap: '1:15.400', totalTime: '+48.593', penaltySeconds: 0, penaltyLabel: 'Старт P7 → P18', status: 'FINISHED' },
+  { driverId: 'drv-1', grid: 7, stops: 1, bestLap: '1:15.400', totalTime: '+48.593', penaltySeconds: 0, penaltyLabel: 'Старт P7 → P17', status: 'FINISHED' },
+  { driverId: 'drv-16', grid: 12, stops: 1, bestLap: '1:16.704', totalTime: '+56.123', penaltySeconds: 10, penaltyLabel: '⚠️ Штраф +10 сек (P15 → P18)', status: 'FINISHED' },
   { driverId: 'drv-8', grid: 16, stops: 1, bestLap: '1:16.649', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' },
   { driverId: 'drv-18', grid: 11, stops: 0, bestLap: '1:17.245', totalTime: 'DNF', penaltySeconds: 0, penaltyLabel: '🚨 Сход (DNF)', status: 'DNF' }
 ];
@@ -608,7 +608,9 @@ export const DEFAULT_PENALTIES_2027_1 = [
   { id: 'pen-2027-4', driverId: 'drv-12', raceId: '2027-race-6-sprint', type: 'TIME', value: 5, reason: 'Time penalty x1 (+5 secs.)', date: '2027-06-05' },
   { id: 'pen-2027-5', driverId: 'drv-15', raceId: '2027-race-6-sprint', type: 'TIME', value: 5, reason: 'Time penalty x1 (+5 secs.)', date: '2027-06-05' },
   { id: 'pen-2027-6', driverId: 'drv-1', raceId: '2027-race-7', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-06-20' },
-  { id: 'pen-2027-7', driverId: 'drv-17', raceId: '2027-race-8', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-07-04' }
+  { id: 'pen-2027-7', driverId: 'drv-17', raceId: '2027-race-8', type: 'TIME', value: 3, reason: 'Track limits warning x1 (+3 secs.)', date: '2027-07-04' },
+  { id: 'pen-2027-8', driverId: 'drv-25', raceId: '2027-race-8', type: 'TIME', value: 10, reason: 'Post-race time penalty (+10 secs.)', date: '2027-07-04' },
+  { id: 'pen-2027-9', driverId: 'drv-16', raceId: '2027-race-9', type: 'TIME', value: 10, reason: 'Post-race time penalty (+10 secs.)', date: '2027-07-18' }
 ];
 
 export const SEASON_2027_1_DATA = {
